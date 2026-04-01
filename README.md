@@ -1,35 +1,70 @@
-Watchdog
-====================
+﻿# Watchdog
 [![License](https://img.shields.io/badge/license-MIT%20License-blue.svg)](http://doge.mit-license.org)
 
-*CSharp Watchdog application. It will monitor applications and restart if necessary.*
+*C# Watchdog application. It monitors applications and restarts them when necessary.*
 
 Watchdog is an application that can monitor as many applications as you want from the system tray. If an application exits it can be restarted. The watchdog is very configurable.
 
-The watchdog also comes with a single client library that you can integrate in your own application. It implements a heartbeat system. This means if the application is not sending a heartbeat anymore, the Watchdog can restart on this.
+The watchdog also comes with a client library that you can integrate in your own application. It implements a heartbeat system. If the application is not sending a heartbeat anymore, the Watchdog can restart it.
 
-# Overview
-## System tray
-The application lives in the system tray, where it can be enabled, disabled and configured. The application can be configured through Settings and stopped or exited. Note that if your exit the watchdog it may automatically respawn, based on the general settings.  
+## Projects
+
+| Project | Description |
+|---------|-------------|
+| `WatchDog` | WinForms system-tray host application |
+| `WatchdogLib` | Core monitoring engine and IPC library |
+| `Utilities` | Shared helpers (async worker, serialisation, logging, etc.) |
+
+See each project's own `README.md` for technical details.
+
+## Overview
+
+### System tray
+The application lives in the system tray, where it can be enabled, disabled and configured.  
 ![Watchdog in system tray](/Screenshots/TaskbarMenu.png)
 
-## Selecting applications to be watched
-The application allows watching as many applications as you need.
-The Monitored Application demonstrates different manners in which an application can exit, crash or freeze.   
+### Selecting applications to be watched
+The application allows watching as many applications as you need.  
 ![Watchdog application selection](/Screenshots/ConfigurationForm.png)
 
-## Watchdog settings 
-![Watchdog application settings](/Screenshots/ApplicationSettingsMenu.png)  
-Multiple watchdog parameters can be modified per application  
-* Path         - The path of the application. The working directory is also based on this path
-* Process name - Name of the process when running. This is often the application name, but not always. It is used to monitor if the application (and how many) is running. 
-* Use Heartbeat  - This refers to the heartbeat library you can implement in your own application
-* Max interval heartbeats - Maximum time between hearbeats. If more time occurs between two heartbeats, the watchdog wil restart. Make sure your application sends a heartbeat more often (at least a factor 2)
-* Grant kill request - Enables the option to grant a kill request from the client
-* Max unresponsive interval - Maximum time that the application may be unresponsive (The application always adds 5 seconds to the unresponsive interval).
-* Startup monitor delay - the time between starting an application and the first time that polling occurs. It may take an application some time to start properly and become responsive
-* Active / in active - monitoring starts when the application is set to "Active" (and the watchdog is running)
+### Watchdog settings
+![Watchdog application settings](/Screenshots/ApplicationSettingsMenu.png)
+
+Multiple watchdog parameters can be modified per application:
+
+| Parameter | Description |
+|-----------|-------------|
+| Path | Path of the application executable. The working directory is derived from this path. |
+| Process name | Name of the process when running (used to detect how many instances are active). |
+| Use Heartbeat | Enables heartbeat monitoring via the client library. |
+| Max heartbeat interval | Maximum time between heartbeats before a restart is triggered (set your app to beat at least twice as often). |
+| Grant kill request | Allows the monitored application to request its own restart. |
+| Max unresponsive interval | Maximum time the application may be unresponsive (5 seconds is always added internally). |
+| Startup monitor delay | Time between launching an application and the first monitoring poll. |
+| Active / Inactive | Monitoring only runs when set to Active. |
+
+### General settings
+![Watchdog general settings](/Screenshots/GeneralSettingsMenu.png)
+
+General watchdog parameters that apply to the entire application.
+
+### Reboot settings
+![Watchdog reboot settings](/Screenshots/RebootMenu.png)
+
+Controls the scheduled reboot behaviour of the watchdog host machine.
+
+## Getting Started
+
+1. Open `WatchDogServer.sln` in Visual Studio 2019 or later.
+2. Build the solution (`Ctrl+Shift+B`).
+3. Run the **WatchDog** project. It starts minimised in the system tray.
+4. Left-click the tray icon to open the main form.
+5. Add the applications you want to monitor via the **+** button.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Copyright
 
-Watchdog is provided under MIT License.  Copyright © 2018, 2019, 2020
+Watchdog is provided under the MIT License.  Copyright © 2018 – 2025
